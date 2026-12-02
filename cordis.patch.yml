@@ -1,0 +1,13 @@
+- insert:
+    - id: patch-guard
+      name: dsh-patch-guard
+      config:
+        checkOnStart: true
+        startDelayMs: 8000
+        watchMounts: true
+        intervalMinutes: 30
+        autoRepair: true
+        triggerReload: false
+        checkGuardedFiles: true
+        quietMs: 3000
+        profileName: desktop

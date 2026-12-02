@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Patch guard",
+    "description": "Keeps the local patches this profile carries on third-party plugins: scans after every plugin remount and on a timer against a manifest you write yourself, restores a file from its backup when the installed version still matches, and reports what needs porting when it does not. The package ships the engine, never somebody else's patched source.",
+    "detail": "docs/DETAIL.md"
+  }
+}

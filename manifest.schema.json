@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/Billy-22/dsh-patch-guard/main/manifest.schema.json",
+  "title": "dsh-patch-guard manifest",
+  "description": "Which third-party plugin files this profile carries a local patch on, and where the patched bytes are kept as a backup.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "baseline", "files"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The package name as it appears under the profile's node_modules, e.g. dsh-unlimited-retry."
+          },
+          "baseline": {
+            "type": "string",
+            "description": "The package version every file below was patched against. A different installed version means the patch must be ported by hand, not replayed. Use \"link\" to watch presence without comparing versions."
+          },
+          "backups": {
+            "type": "string",
+            "description": "Directory holding the patched bytes, absolute or relative to this manifest."
+          },
+          "summary": { "type": "string", "description": "One line describing what this patch set changes." },
+          "watchVersion": {
+            "type": "boolean",
+            "default": true,
+            "description": "Set false to skip the baseline comparison."
+          },
+          "porting": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "What to redo by hand once the installed version moved past the baseline."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "marks"],
+              "additionalProperties": false,
+              "properties": {
+                "path": { "type": "string", "description": "File path relative to the package directory, /-separated." },
+                "backup": { "type": "string", "description": "Backup file name, absolute or relative to `backups` (or to this manifest when `backups` is absent). Defaults to the file's basename." },
+                "label": { "type": "string", "description": "One line shown next to the file in reports." },
+                "marks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string" },
+                  "description": "Literal strings that must all appear in the patched file. Keep them on the patch's own lines, not on text the stock build also contains."
+                }
+              }
+            }
+          },
+          "homeSync": {
+            "type": "array",
+            "description": "Copies the package writes outside its own directory, e.g. a prompt file a plugin also keeps in $DSH_HOME.",
+            "items": {
+              "type": "object",
+              "required": ["from", "to"],
+              "additionalProperties": false,
+              "properties": {
+                "from": { "type": "string", "description": "Path inside the package." },
+                "to": { "type": "string", "description": "Path under $DSH_HOME." },
+                "home": { "type": "string", "description": "Directory under $DSH_HOME whose charter.sha256 should be rewritten after the copy." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "whale": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "description": "A small registry file some plugin rewrites whole. A crash mid-write leaves it zero-filled and the owner silently falls back to an empty default.",
+      "properties": {
+        "path": { "type": "string", "description": "Path under $DSH_HOME." },
+        "backup": { "type": "string", "description": "Fallback copy, under $DSH_HOME. Defaults to <path>.goodbak." },
+        "minBytes": { "type": "number", "default": 64, "description": "Below this trimmed size the file counts as corrupt." }
+      }
+    }
+  }
+}

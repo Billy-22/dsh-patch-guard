@@ -1,0 +1,67 @@
+{
+  "name": "dsh-patch-guard",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "检查并复原打在第三方插件上的本地补丁：市场更新会整目录覆盖 node_modules，这个守卫在插件重挂载和定时扫描时把补丁补回来；版本不符时只报告、不盲贴。",
+  "keywords": ["deepseek", "deepseek-harness", "dsh", "dsh-plugin", "patch", "guard"],
+  "license": "MIT",
+  "author": "Billy-22 <Billy-22@users.noreply.github.com>",
+  "homepage": "https://github.com/Billy-22/dsh-patch-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Billy-22/dsh-patch-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Billy-22/dsh-patch-guard/issues"
+  },
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./manifest": "./lib/manifest.mjs",
+    "./scan": "./lib/scan.mjs",
+    "./repair": "./lib/repair.mjs",
+    "./bin": "./bin/patch-guard.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "bin": {
+    "patch-guard": "./bin/patch-guard.mjs"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "bin/",
+    "selfcheck.mjs",
+    "cordis.patch.yml",
+    "manifest.schema.json",
+    "locale/*.json",
+    "docs/",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": { "optional": true },
+    "@deepseek-ai/schemastery": { "optional": true }
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "engines": { "dsh": ">=0.2.1-rc.2 <0.4.0-0" }
+  }
+}
