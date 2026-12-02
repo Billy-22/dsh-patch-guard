@@ -82,8 +82,16 @@ dropped, and the report says how many and why.
 dsh plugin --profile desktop add github:Billy-22/dsh-patch-guard
 ```
 
-Or install by repository address in the plugin market. Afterwards the profile's
-`cordis.patch.yml` gains a `patch-guard` row.
+Or install by repository address in the plugin market.
+
+**From the release tarball** (same result, skips git):
+
+```
+dsh plugin --profile desktop add -w https://github.com/Billy-22/dsh-patch-guard/releases/latest/download/dsh-patch-guard.tgz
+```
+
+This bundle ships its own `cordis.patch.yml`, so the profile's `cordis.patch.yml` gains **no** row —
+`dsh-patch-guard` appearing in `dsh.profile.bundles` is what says it installed.
 
 **From a local directory** (while developing): `plugin_manager install_bundle` pointed at this
 directory.

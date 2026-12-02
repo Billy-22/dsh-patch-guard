@@ -66,7 +66,15 @@
 dsh plugin --profile desktop add github:Billy-22/dsh-patch-guard
 ```
 
-或者在插件市场里按仓库地址装。装完 profile 的 `cordis.patch.yml` 会多一行 `patch-guard`。
+或者在插件市场里按仓库地址装。
+
+**从 release 里的 tgz 装**（和上面等价，只是不经过 git）：
+
+```
+dsh plugin --profile desktop add -w https://github.com/Billy-22/dsh-patch-guard/releases/latest/download/dsh-patch-guard.tgz
+```
+
+这个包自带 `cordis.patch.yml`，所以装完 profile 的 `cordis.patch.yml` **不会**多出一行——`dsh.profile.bundles` 里出现 `dsh-patch-guard` 才说明装上了。
 
 **从本地目录装**（开发时）：`plugin_manager install_bundle`，指向本目录。
 
